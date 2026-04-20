@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Site-qualified SR-IOV network for one WEKA Net1 200GbE port.
+#
+# This object publishes one attachment definition per physical port so the runtime can attach four
+# independent RDMA-capable interfaces instead of collapsing the Net1 design into a single implicit pool.
+
+
+apiVersion: sriovnetwork.openshift.io/v1
+kind: SriovNetwork
+metadata:
+  name: net1-weka-p2
+  namespace: sriov-system
+spec:
+  networkNamespace: fleet
+  resourceName: bf_net1_weka_p2
+  ipam: '{"type":"static"}'

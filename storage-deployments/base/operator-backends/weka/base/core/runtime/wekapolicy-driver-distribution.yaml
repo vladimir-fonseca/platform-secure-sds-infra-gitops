@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# WekaPolicy object for operator-managed driver distribution.
+#
+# Keep the operator policy path explicit in Git so reviewer-visible intent is clear: this object is
+# not a generic settings dump, but the runtime policy declaration the operator reconciles to manage
+# WEKA driver-distribution behavior.
+
+
+apiVersion: weka.weka.io/v1alpha1
+kind: WekaPolicy
+metadata:
+  # Stable policy object name for the WEKA driver-distribution posture.
+  name: weka-driver-distribution
+  namespace: fleet
+  labels:
+    owner: storage-deployments-operator-backends-weka
+spec:
+  interval: 1m
+  driversDistService:
+    # Enable the reviewed driver-distribution service path for this package baseline.
+    enabled: true
+    # Keep the upstream distribution endpoint explicit so the dependency is visible in Git.
+    endpoint: https://drivers.weka.io

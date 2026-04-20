@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kubernetes objects for the WEKA operator backend.
+#
+# Keep namespaces, operator-scoped resources, access objects, runtime custom resources, backend-
+# owned services, and backend-owned policy objects explicit in Git so the ownership boundary remains
+# readable at the module root.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # Namespace ownership for the operator and the runtime boundary.
+  - namespace
+  # Operator-scoped authored objects that belong beside the Helm install path.
+  - operator
+  # Backend-owned credential projection and pull-secret consumption.
+  - access
+  # Runtime custom resources reconciled by the WEKA operator.
+  - runtime
+  # Backend-owned service exposure objects.
+  - services
+  # Backend-owned maintenance and availability guardrails.
+  - policies

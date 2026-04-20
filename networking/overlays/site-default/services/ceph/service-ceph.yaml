@@ -1,0 +1,36 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Service template for this backend layer.
+#
+# Keep tenant-facing service posture explicit in Git so backend service exposure can be reviewed
+# independently from shared service-plane wiring. Ceph is exposed primarily through the S3 object
+# gateway on Net2 in this package.
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ceph-net2
+  namespace: fleet
+  labels:
+    owner: networking-services-ceph
+spec:
+  selector:
+    app: rook-ceph-rgw
+    rook_object_store: ceph-objectstore
+  ports:
+  - name: https
+    port: 443
+    targetPort: 443
+  type: LoadBalancer

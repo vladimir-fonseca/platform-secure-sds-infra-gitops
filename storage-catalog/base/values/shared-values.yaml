@@ -1,0 +1,26 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Neutral shared defaults for this layer.
+# Keep qualified runtime decisions out of `base/values/`.
+
+
+defaults:
+  repository: platform-secure-sds-infra-gitops
+  module: storage-catalog
+  owner: Reusable backend classes, deployment profiles, and security policy references.
+  replaceBeforeDeployment:
+  - chart versions
+  - registry locations
+  - resource sizing
+  - site-specific endpoints

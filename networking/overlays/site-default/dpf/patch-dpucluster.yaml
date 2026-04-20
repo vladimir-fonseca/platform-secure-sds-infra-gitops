@@ -1,0 +1,26 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Site-specific patch for the BF-3 DPUCluster control plane.
+# This is where the site records the DPU control-plane scale and Kubernetes
+# version it has validated.
+
+
+apiVersion: provisioning.dpu.nvidia.com/v1alpha1
+kind: DPUCluster
+metadata:
+  name: bf3-dpu-cluster
+  namespace: dpf-operator-system
+spec:
+  maxNodes: 8
+  version: v1.30.2

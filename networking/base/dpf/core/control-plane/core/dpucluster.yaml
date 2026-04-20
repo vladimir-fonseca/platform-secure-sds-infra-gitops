@@ -1,0 +1,31 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored DPUCluster object for the BF-3 DPF control plane.
+# The base records the reviewed control-plane topology. Site overlays patch
+# scale and version only when a site intentionally diverges.
+
+
+apiVersion: provisioning.dpu.nvidia.com/v1alpha1
+kind: DPUCluster
+metadata:
+  # Stable DPU control-plane identity referenced by deployment compositions.
+  name: bf3-dpu-cluster
+  namespace: dpf-operator-system
+spec:
+  # Use the Kamaji control-plane manager in the shared base posture.
+  type: kamaji
+  # Shared upper bound for the BF-3 control-plane scale.
+  maxNodes: 16
+  # Reviewed Kubernetes version for the DPU-side control plane.
+  version: v1.30.2

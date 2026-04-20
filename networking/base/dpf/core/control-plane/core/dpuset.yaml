@@ -1,0 +1,40 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored DPUSet object that binds the reviewed BF-3 provisioning scope.
+# This layer owns the default host selection rule and the BF-3 bundle
+# reference. Site overlays patch the host labels when a site uses its own host
+# pools.
+
+
+apiVersion: provisioning.dpu.nvidia.com/v1alpha1
+kind: DPUSet
+metadata:
+  # Stable DPUSet identity used by downstream DPUDeployment objects.
+  name: bf3-dpu-set
+  namespace: dpf-operator-system
+spec:
+  # Select host nodes whose attached BF-3 DPUs should be managed by this set.
+  nodeSelector:
+    matchLabels:
+      dpf.nvidia.com/enabled: "true"
+      dpf.nvidia.com/generation: "bf3"
+  # Reference the reviewed BF-3 DOCA-all bundle.
+  bfb:
+    name: bf3-doca-all-bundle
+  # Limit simultaneous disruption during DPU rollouts.
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 1
+  # Shared flavor name consumed by the reviewed BF-3 provisioning policy.
+  dpuFlavor: secure-sds-bluefield-baseline

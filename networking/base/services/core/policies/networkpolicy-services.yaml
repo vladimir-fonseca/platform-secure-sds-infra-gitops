@@ -1,0 +1,32 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Policy object for this layer.
+#
+# Keep policy intent explicit in Git so admission, security, and operational guardrails remain part
+# of the architecture implementation rather than hidden runtime behavior.
+
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  # Baseline ingress policy for shared Net2 service-plane workloads.
+  name: allow-net2-service-ingress
+  namespace: fleet
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/part-of: networking-services
+  ingress:
+    - {}
+  policyTypes: [Ingress]

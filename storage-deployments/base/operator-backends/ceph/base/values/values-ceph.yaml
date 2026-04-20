@@ -1,0 +1,33 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Reviewed Helm values for the Rook-Ceph operator installation.
+#
+# Keep the shared base clear and neutral. Site overlays own only deployment-qualified changes such as
+# resource sizing, placement changes, and storage-media selection.
+
+
+crds:
+  enabled: true
+
+csi:
+  enableRbdDriver: true
+  enableCephfsDriver: true
+
+monitoring:
+  enabled: true
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 512Mi

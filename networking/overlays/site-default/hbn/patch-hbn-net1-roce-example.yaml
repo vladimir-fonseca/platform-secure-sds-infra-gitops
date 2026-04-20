@@ -1,0 +1,48 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Example site-only patch for Net1 RoCE posture on the HBN service.
+#
+# This example is intentionally not composed by default. It shows where a site records the reviewed
+# Net1 lossless-fabric values that belong in the overlay rather than the shared base.
+
+
+apiVersion: svc.dpu.nvidia.com/v1alpha1
+kind: DPUServiceConfiguration
+metadata:
+  name: hbn
+  namespace: networking-hbn
+spec:
+  config:
+    net1:
+      roce:
+        pfc:
+          enabled: true
+          priorities: [3]
+        ecn:
+          enabled: true
+          minThresholdBytes: 65536
+          maxThresholdBytes: 262144
+        dcqcn:
+          enabled: true
+          targetRateGbps: 200
+          minRateGbps: 25
+          alphaUpdateIntervalUsec: 55
+      qos:
+        trafficClasses:
+          - name: training
+            priority: 3
+            guaranteedGbps: 600
+          - name: inference
+            priority: 3
+            guaranteedGbps: 200

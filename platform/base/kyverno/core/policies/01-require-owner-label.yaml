@@ -1,0 +1,45 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Kyverno policy in the management-cluster policy layer.
+
+
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+# Singleton Kyverno policy object that requires explicit workload ownership labels.
+metadata:
+  name: require-owner-label
+# Desired policy behavior enforced by the controller.
+spec:
+  validationFailureAction: Enforce
+  background: true
+  # Policy rules evaluated against matching resources.
+  rules:
+    - name: require-owner-label-on-managed-workloads-and-services
+      # Resource match criteria for the rule.
+      match:
+        any:
+          - resources:
+              kinds: ["Deployment", "StatefulSet", "DaemonSet", "Service"]
+      # Resource exclusions that should not trigger the rule.
+      exclude:
+        any:
+          - resources:
+              namespaces: ["kube-system", "kyverno", "argocd"]
+      # Validation behavior enforced by the policy rule.
+      validate:
+        message: "Managed workloads and services must declare an owner label for HITRUST- and SOC 2-aligned operational accountability."
+        pattern:
+          metadata:
+            labels:
+              owner: "?*"

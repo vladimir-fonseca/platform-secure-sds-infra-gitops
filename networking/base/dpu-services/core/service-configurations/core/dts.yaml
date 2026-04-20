@@ -1,0 +1,37 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Concrete DPU service configuration for the reviewed BF-3 DTS service.
+# Keep the base backend-neutral. Site or backend overlays patch the storage
+# endpoints only when the site has qualified them.
+
+
+apiVersion: svc.dpu.nvidia.com/v1alpha1
+kind: DPUServiceConfiguration
+metadata:
+  name: dts
+  namespace: dpf-operator-system
+spec:
+  deploymentServiceName: "dts"
+  serviceConfiguration:
+    serviceDaemonSet:
+      annotations:
+        # Attach the reviewed DPU management network used by BF-3 control-plane services.
+        k8s.v1.cni.cncf.io/networks: |
+          [
+            { "name": "dpu-mgmt" }
+          ]
+    storage:
+      mode: nvme
+      transport: tcp
+      targetAddress: replace-me.site-default.storage.example.com

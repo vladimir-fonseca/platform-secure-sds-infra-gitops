@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kubernetes objects for the Rook-Ceph backend.
+#
+# Keep namespaces, operator-scoped resources, access placeholders, runtime custom resources,
+# backend-owned services, and backend-owned policies explicit in Git so the operator/runtime split is
+# visible during review.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace
+  - operator
+  - access
+  - runtime
+  - services
+  - policies

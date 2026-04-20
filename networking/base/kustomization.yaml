@@ -1,0 +1,34 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Base aggregation for the networking parent module.
+#
+# This parent layer groups the networking child modules that implement the
+# shared network control model. Child modules own their own base/core and
+# base/values structure. The parent base aggregates those module bases without
+# redefining child ownership.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - kube-ovn
+  - multus
+  - sriov
+  - whereabouts
+  - ipvlan
+  - macvlan
+  - services
+  - dpf
+  - dpu-services
+  - hbn

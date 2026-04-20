@@ -1,0 +1,41 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Operator-owned object for this layer.
+#
+# Keep operator installation and operator-scoped configuration explicit in Git so the control-plane
+# boundary is reviewable and does not disappear behind undocumented runtime assumptions.
+
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  # Placeholder operator deployment shape until the package-approved Simplyblock chart source is finalized.
+  name: simplyblock-operator-shape
+  namespace: fleet
+  labels:
+    owner: storage-deployments-operator-backends-simplyblock
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: simplyblock-operator-shape
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: simplyblock-operator-shape
+        owner: storage-deployments-operator-backends-simplyblock
+    spec:
+      containers:
+        - name: hold
+          image: registry.k8s.io/pause:3.10

@@ -1,0 +1,30 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kubernetes object for the BF-3 HBN service configuration layer.
+#
+# This object defines the HBN service posture that the site overlay can patch without
+# changing the shared BF-3 base definition.
+
+
+apiVersion: svc.dpu.nvidia.com/v1alpha1
+kind: DPUServiceConfiguration
+metadata:
+  # Shared HBN configuration for BF-3 service-chain deployment.
+  name: hbn-config
+  namespace: networking-hbn
+spec:
+  # Bind the shared HBN template into the BF-3 service chain.
+  serviceTemplate: hbn-template
+  # Keep the shared base neutral. Site overlays own site-specific runtime values.
+  values: {}

@@ -1,0 +1,34 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Parent-owned site overlay policy for the Simplyblock Net1 RDMA plane on PF ens2f1.
+# Keep the Simplyblock SR-IOV realization aligned with the WEKA-style per-port isolation model:
+# one PF per policy, one VF per PF, and one resource name per PF.
+
+
+apiVersion: sriovnetwork.openshift.io/v1
+kind: SriovNetworkNodePolicy
+metadata:
+  name: simplyblock-net1-p3
+  namespace: sriov-system
+spec:
+  resourceName: bf_net1_simplyblock_p3
+  nodeSelector:
+    storage.platform.secure-sds.io/backend: simplyblock
+  nicSelector:
+    pfNames:
+      - ens2f1
+  numVfs: 1
+  priority: 95
+  deviceType: vfio-pci
+  isRdma: true

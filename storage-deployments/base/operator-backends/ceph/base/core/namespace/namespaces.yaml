@@ -1,0 +1,27 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Namespace declaration for the Rook-Ceph operator boundary.
+#
+# Keep the operator and its runtime CRs in the reviewed `rook-ceph` namespace so the backend module
+# has a clear landing zone that stays separate from the shared package runtime namespaces.
+
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  # Dedicated namespace for the Rook operator installation and Ceph runtime objects.
+  name: rook-ceph
+  labels:
+    app.kubernetes.io/part-of: platform-secure-sds-infra-gitops
+    owner: storage-deployments-operator-backends-ceph

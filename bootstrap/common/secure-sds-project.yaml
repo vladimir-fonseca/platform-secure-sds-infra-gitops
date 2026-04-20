@@ -1,0 +1,124 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kubernetes object for this layer.
+#
+# Keep intent and ownership explicit in Git so this repository reads as architecture implementation
+# rather than a collection of opaque rendered artifacts.
+
+
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: secure-sds
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://github.com/vladimir-j-fonseca/platform-secure-sds-infra-gitops.git
+  destinations:
+    - namespace: '*'
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+    - group: argoproj.io
+      kind: AppProject
+    - group: cert-manager.io
+      kind: ClusterIssuer
+    - group: external-secrets.io
+      kind: ClusterSecretStore
+    - group: kyverno.io
+      kind: ClusterPolicy
+    - group: kubeovn.io
+      kind: ProviderNetwork
+    - group: platform.secure-sds.io
+      kind: PlatformNodeClass
+    - group: platform.secure-sds.io
+      kind: StorageBackendClass
+    - group: platform.secure-sds.io
+      kind: StorageNodePool
+    - group: platform.secure-sds.io
+      kind: StorageBackendBinding
+    - group: provisioning.dpu.nvidia.com
+      kind: DPUFlavor
+    - group: sriovnetwork.openshift.io
+      kind: SriovOperatorConfig
+  namespaceResourceWhitelist:
+    - group: ''
+      kind: Service
+    - group: ''
+      kind: ServiceAccount
+    - group: apps
+      kind: Deployment
+    - group: apps
+      kind: DaemonSet
+    - group: argoproj.io
+      kind: Application
+    - group: cert-manager.io
+      kind: Certificate
+    - group: external-secrets.io
+      kind: ExternalSecret
+    - group: kubevirt.io
+      kind: KubeVirt
+    - group: kubevirt.io
+      kind: VirtualMachine
+    - group: monitoring.coreos.com
+      kind: PrometheusRule
+    - group: monitoring.coreos.com
+      kind: ServiceMonitor
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+    - group: opentelemetry.io
+      kind: OpenTelemetryCollector
+    - group: policy
+      kind: PodDisruptionBudget
+    - group: provisioning.dpu.nvidia.com
+      kind: BFB
+    - group: provisioning.dpu.nvidia.com
+      kind: DPFOperatorConfig
+    - group: provisioning.dpu.nvidia.com
+      kind: DPUCluster
+    - group: provisioning.dpu.nvidia.com
+      kind: DPUSet
+    - group: sriovnetwork.openshift.io
+      kind: SriovNetwork
+    - group: sriovnetwork.openshift.io
+      kind: SriovNetworkNodePolicy
+    - group: svc.dpu.nvidia.com
+      kind: DPUDeployment
+    - group: svc.dpu.nvidia.com
+      kind: DPUServiceConfiguration
+    - group: svc.dpu.nvidia.com
+      kind: DPUServiceTemplate
+    - group: k8s.cni.cncf.io
+      kind: NetworkAttachmentDefinition
+    - group: ceph.rook.io
+      kind: CephCluster
+    - group: ceph.rook.io
+      kind: CephBlockPool
+    - group: ceph.rook.io
+      kind: CephObjectStore
+    - group: ceph.rook.io
+      kind: CephObjectStoreUser
+    - group: ceph.rook.io
+      kind: CephNVMeOFGateway
+    - group: storage.k8s.io
+      kind: StorageClass
+    - group: weka.weka.io
+      kind: WekaPolicy
+    - group: weka.weka.io
+      kind: WekaCluster
+    - group: weka.weka.io
+      kind: WekaClient

@@ -1,0 +1,33 @@
+# Custom resource definition or API boundary object for this layer.
+#
+# Keep API ownership explicit so downstream modules can be reviewed against a stable contract.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  # Shared CRD for platform node classification used by storage and virtualization layers.
+  name: platformnodeclasses.platform.secure-sds.io
+spec:
+  group: platform.secure-sds.io
+  scope: Cluster
+  names:
+    plural: platformnodeclasses
+    singular: platformnodeclass
+    kind: PlatformNodeClass
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required:
+                - role
+                - dpuRequired
+              properties:
+                role:
+                  type: string
+                dpuRequired:
+                  type: boolean

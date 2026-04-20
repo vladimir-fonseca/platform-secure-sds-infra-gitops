@@ -1,0 +1,47 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# VM template object for this backend.
+#
+# Keep the VM shape explicit in Git so guest identity, storage attachment, and network posture are
+# reviewable before any site-specific patching is applied.
+
+
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  # Shared VM template for the netapp-dataontap backend posture.
+  name: netapp-dataontap
+  namespace: fleet
+spec:
+  runStrategy: Always
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: netapp-dataontap
+    spec:
+      domain:
+        cpu:
+          cores: 4
+        resources:
+          requests:
+            memory: 8Gi
+        devices:
+          disks:
+            - name: rootdisk
+              disk:
+                bus: virtio
+      volumes:
+        - name: rootdisk
+          containerDisk:
+            image: quay.io/containerdisks/fedora:latest

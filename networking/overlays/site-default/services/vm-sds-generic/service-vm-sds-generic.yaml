@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Deployment-qualified object for this overlay.
+#
+# This file exists in an overlay because the runtime decision is backend-specific or site-specific
+# and should not pollute the shared base.
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: vm-sds-generic-service
+  namespace: fleet
+  labels:
+    app.kubernetes.io/part-of: networking-services
+    owner: networking-services-vm-sds-generic
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: vm-sds-generic
+  ports:
+  - name: tcp
+    port: 443
+    targetPort: 8443

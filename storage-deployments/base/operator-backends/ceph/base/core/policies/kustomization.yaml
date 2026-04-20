@@ -1,0 +1,24 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Backend-owned policy resources for the Ceph layer.
+#
+# Keep disruption posture and runtime ingress posture explicit in Git so maintenance and reachability
+# assumptions remain reviewable with the rest of the backend runtime.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - networkpolicy-ceph-runtime.yaml
+  - pdb-ceph.yaml

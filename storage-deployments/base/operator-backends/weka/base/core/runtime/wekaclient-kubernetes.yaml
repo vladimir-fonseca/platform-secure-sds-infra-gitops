@@ -1,0 +1,41 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# WekaClient object for Kubernetes-side WEKA client deployment.
+#
+# Keep the client path explicit in Git so the separation between backend cluster provisioning and the
+# Kubernetes consumer-side client deployment remains visible and reviewable.
+
+
+apiVersion: weka.weka.io/v1alpha1
+kind: WekaClient
+metadata:
+  # Stable client object name for the WEKA Kubernetes client posture.
+  name: weka-client
+  namespace: fleet
+  labels:
+    owner: storage-deployments-operator-backends-weka
+spec:
+  imagePullSecretRef:
+    # Runtime pull secret projected into `fleet` by the access layer.
+    name: quay-io-robot-secret
+  targetCluster:
+    # Bind this client deployment to the backend cluster declared in this module.
+    name: weka
+  placement:
+    nodeSelector:
+      # Keep the client deployment on WEKA-approved storage nodes in the shared base.
+      storage.platform.secure-sds.io/backend: weka
+  csi:
+    # Enable the embedded CSI path in the reviewed operator baseline.
+    installationEnabled: true

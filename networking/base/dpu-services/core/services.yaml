@@ -1,0 +1,25 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kubernetes objects for the BF-3 DPU services layer.
+#
+# Keep shared BF-3 DPU service templates, credential requests, and interface definitions
+# together in the neutral base so site overlays only patch runtime details.
+
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  # Service account used by DPU service workloads that sit beside the DPF control plane.
+  name: dpu-services
+  namespace: dpu-services

@@ -1,0 +1,27 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Storage node orchestration object for this backend.
+#
+# Keep backend-to-node assignment explicit in Git so VM-oriented backend classes can still bind to
+# approved pools when a site wants dedicated host selection for guest-based storage patterns.
+
+
+apiVersion: platform.secure-sds.io/v1alpha1
+kind: StorageBackendBinding
+metadata:
+  # Bind the redhat-fedora-vm backend deployment layer to its approved node pool.
+  name: redhat-fedora-vm
+spec:
+  backendClass: redhat-fedora-vm
+  nodePoolRef: redhat-fedora-vm

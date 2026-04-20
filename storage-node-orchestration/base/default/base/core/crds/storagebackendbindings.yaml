@@ -1,0 +1,33 @@
+# Custom resource definition or API boundary object for this layer.
+#
+# Keep API ownership explicit so downstream modules can be reviewed against a stable contract.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  # CRD for binding a backend deployment layer to an approved node pool.
+  name: storagebackendbindings.platform.secure-sds.io
+spec:
+  group: platform.secure-sds.io
+  scope: Cluster
+  names:
+    plural: storagebackendbindings
+    singular: storagebackendbinding
+    kind: StorageBackendBinding
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required:
+                - backendClass
+                - nodePoolRef
+              properties:
+                backendClass:
+                  type: string
+                nodePoolRef:
+                  type: string

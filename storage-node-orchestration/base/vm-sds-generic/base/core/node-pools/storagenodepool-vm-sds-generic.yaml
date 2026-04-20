@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Storage node orchestration object for this backend.
+#
+# Keep backend-to-node assignment explicit in Git so VM-oriented backend classes remain reviewable
+# even when they are used as generic validation or guest-based deployment patterns.
+
+
+apiVersion: platform.secure-sds.io/v1alpha1
+kind: StorageNodePool
+metadata:
+  # Node pool reserved for the vm-sds-generic backend posture.
+  name: vm-sds-generic
+spec:
+  backendClass: vm-sds-generic
+  selector:
+    matchLabels:
+      storage.platform.secure-sds.io/backend: vm-sds-generic

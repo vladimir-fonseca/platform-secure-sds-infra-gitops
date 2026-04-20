@@ -1,0 +1,43 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Reusable DPU service template for the reviewed BF-3 HBN service.
+
+
+apiVersion: svc.dpu.nvidia.com/v1alpha1
+kind: DPUServiceTemplate
+metadata:
+  # Template identity referenced by the HBN service configuration and deployment composition.
+  name: hbn
+  namespace: dpf-operator-system
+spec:
+  # Logical service name that binds the template, configuration, and deployment together.
+  deploymentServiceName: "hbn"
+  helmChart:
+    source:
+      # Chart repository that hosts the NVIDIA DOCA HBN service chart.
+      repoURL: https://helm.ngc.nvidia.com/nvidia/doca
+      # Reviewed HBN service chart for this BF-3 package.
+      chart: doca-hbn
+      # Pin the chart version for reproducible reconciliations.
+      version: v25.10.1
+    values:
+      serviceDaemonSet:
+        nodeSelector:
+          kubernetes.io/arch: arm64
+        tolerations:
+          - operator: Exists
+      ovn:
+        enabled: true
+      hbn:
+        mode: zero-trust

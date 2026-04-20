@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+apiVersion: provisioning.dpu.nvidia.com/v1alpha1
+kind: DPUFlavor
+metadata:
+  name: secure-sds-bluefield-baseline
+  labels:
+    compliance.secure-sds.io/fedramp-aligned: "true"
+    compliance.secure-sds.io/fips140-enforced: "true"
+spec:
+  configFiles:
+    - operation: override
+      path: /etc/platform-secure-sds/fips-posture.yaml
+      permissions: "0644"
+      raw: |
+        alignment:
+          baseline: HITRUST
+          overlayQualification: FedRAMP
+          fips140: enforced
+        requirements:
+          validatedCryptoModuleSelection: site-default-qualified
+          approvedAlgorithmsAndModes: required
+          ipsecOffload: required
+          deploymentEvidence: required

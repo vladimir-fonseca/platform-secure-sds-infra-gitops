@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Policy object for this layer.
+#
+# Keep policy intent explicit in Git so admission, security, and operational guardrails remain part
+# of the architecture implementation rather than hidden runtime behavior.
+
+
+apiVersion: sriovnetwork.openshift.io/v1
+kind: SriovOperatorConfig
+metadata:
+  # Platform-wide SR-IOV operator posture.
+  name: default
+  namespace: sriov-system
+spec:
+  enableInjector: true
+  enableOperatorWebhook: true

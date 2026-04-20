@@ -1,0 +1,31 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: transport-security-profiles
+  namespace: fleet
+data:
+  intent: "Shared HITRUST-aligned transport security baseline with explicit FIPS-oriented control fields."
+  transport-secure-default: |
+    alignment:
+      baseline: HITRUST
+      overlayQualification: FedRAMP
+      fips140: required
+    requirements:
+      tls: required
+      tlsMinVersion: "1.2-or-higher"
+      approvedCipherPolicy: required
+      validatedCryptoModuleSelection: required
+      deploymentEvidence: required

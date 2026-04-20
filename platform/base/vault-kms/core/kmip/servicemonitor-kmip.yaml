@@ -1,0 +1,40 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# ServiceMonitor for the Vault KMIP endpoint.
+#
+# Register the KMIP listener as an explicit Prometheus scrape target so availability alerts evaluate
+# against a real target instead of a permanently absent job.
+
+
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: vault-kmip
+  namespace: observability
+  labels:
+    owner: platform-vault-kms
+spec:
+  namespaceSelector:
+    matchNames:
+    - vault
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vault-kmip
+  endpoints:
+  - port: kmip
+    scheme: https
+    interval: 30s
+    tlsConfig:
+      serverName: vault-kmip.vault.svc
+      insecureSkipVerify: false

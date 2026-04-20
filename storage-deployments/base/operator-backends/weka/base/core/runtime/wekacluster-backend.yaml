@@ -1,0 +1,49 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# WekaCluster object for the WEKA backend.
+#
+# Keep the backend cluster declaration explicit in Git so reviewers can see the storage-node
+# placement rule, secret references, and base resource posture without having to infer them from the
+# operator chart defaults or generated runtime state.
+
+
+apiVersion: weka.weka.io/v1alpha1
+kind: WekaCluster
+metadata:
+  # Stable backend cluster name used by related WEKA runtime objects.
+  name: weka
+  namespace: fleet
+  labels:
+    owner: storage-deployments-operator-backends-weka
+spec:
+  imagePullSecretRef:
+    # Runtime pull secret projected into `fleet` by the access layer.
+    name: quay-io-robot-secret
+  clusterSecretRef:
+    # Backend runtime credential secret projected into `fleet` by the access layer.
+    name: weka-cluster-secret
+  placement:
+    nodeSelector:
+      # Bind the WEKA backend only to WEKA-approved storage nodes.
+      storage.platform.secure-sds.io/backend: weka
+  resources:
+    memory:
+      # Shared base memory request for the WEKA backend shape.
+      request: 64Gi
+    cpu:
+      # Shared base CPU request for the WEKA backend shape.
+      request: "8"
+  storage:
+    # Base data directory used by the WEKA backend on storage nodes.
+    dataDir: /opt/k8s-weka

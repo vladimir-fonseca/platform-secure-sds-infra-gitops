@@ -1,0 +1,31 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Parent-owned site overlay VF allocation policy for the generic metal SDS backend Net1 path.
+# Metal remains TCP-oriented by default, so `isRdma` is intentionally omitted.
+
+
+apiVersion: sriovnetwork.openshift.io/v1
+kind: SriovNetworkNodePolicy
+metadata:
+  name: metal-net1
+  namespace: sriov-system
+spec:
+  resourceName: bf_net1_metal
+  nodeSelector:
+    storage.platform.secure-sds.io/backend: metal-sds-generic
+  nicSelector:
+    vendor: "15b3"
+  numVfs: 4
+  priority: 80
+  deviceType: netdevice

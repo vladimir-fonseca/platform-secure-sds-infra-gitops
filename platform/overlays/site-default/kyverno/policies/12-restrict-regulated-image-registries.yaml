@@ -1,0 +1,41 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: site-default-restrict-regulated-image-registries
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: restrict-regulated-image-registries
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - vault
+                - kyverno
+                - fleet
+      validate:
+        message: "Regulated workloads must use approved registries."
+        foreach:
+          - list: "request.object.spec.containers"
+            deny:
+              conditions:
+                any:
+                  - key: "{{ element.image }}"
+                    operator: NotMatches
+                    value: '^(registry\.example\.com|nvcr\.io|ghcr\.io/kyverno)/.*(@sha256:[a-f0-9]{64}|:.*)?$'

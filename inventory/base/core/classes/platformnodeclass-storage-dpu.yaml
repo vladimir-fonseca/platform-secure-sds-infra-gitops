@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kubernetes object for this layer.
+#
+# Keep intent and ownership explicit in Git so this repository reads as architecture implementation
+# rather than a collection of opaque rendered artifacts.
+
+
+apiVersion: platform.secure-sds.io/v1alpha1
+kind: PlatformNodeClass
+metadata:
+  # Shared node-class example for storage nodes that carry BlueField DPUs.
+  name: storage-node-dpu
+spec:
+  # Storage nodes own backend data-path work and host the storage runtime.
+  role: storage
+  # The DPU-attached branch uses the BF-3/BF-4 control model and DOCA-aware networking path.
+  dpuRequired: true

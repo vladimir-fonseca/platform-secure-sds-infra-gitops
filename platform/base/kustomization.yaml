@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Base composition for the `platform` parent module.
+#
+# This layer aggregates the neutral child module bases without inventing a second `core/values`
+# boundary at the parent level. The `core/values` pattern belongs to each real child module.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # Compose the child module bases that belong to the platform foundation.
+  - ./shared-services
+  - ./observability
+  - ./metal3
+  - ./kyverno
+  - ./kubevirt
+  - ./vault-kms

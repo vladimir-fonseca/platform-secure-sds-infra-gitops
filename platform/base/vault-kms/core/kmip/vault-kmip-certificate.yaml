@@ -1,0 +1,37 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Certificate object for the Vault API, KMIP listener, and Raft peer transport.
+#
+# Keep every service and peer SAN explicit in Git so integrated Raft can form a TLS-verified HA
+# cluster without relying on undocumented certificate generation side effects.
+
+
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: vault-server-tls
+  namespace: vault
+spec:
+  secretName: vault-server-tls
+  issuerRef:
+    kind: ClusterIssuer
+    name: platform-ca
+  commonName: vault.vault.svc
+  dnsNames:
+  - vault.vault.svc
+  - vault-kmip.vault.svc
+  - vault-internal.vault.svc.cluster.local
+  - vault-0.vault-internal.vault.svc.cluster.local
+  - vault-1.vault-internal.vault.svc.cluster.local
+  - vault-2.vault-internal.vault.svc.cluster.local

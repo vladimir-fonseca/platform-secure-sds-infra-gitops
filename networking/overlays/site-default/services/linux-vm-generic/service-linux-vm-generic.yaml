@@ -1,0 +1,33 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Service object for this backend overlay.
+# Keep tenant-plane exposure explicit so generic VM backends remain reachable on Net2 without
+# polluting the shared service base with backend-specific selectors.
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: linux-vm-generic
+  namespace: fleet
+  labels:
+    owner: networking-services-linux-vm-generic
+spec:
+  selector:
+    app.kubernetes.io/name: linux-vm-generic
+  ports:
+  - name: api
+    port: 443
+    targetPort: 8443
+  type: LoadBalancer

@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# DPU deployment composition dedicated to the explicit BF-3 HBN networking service.
+
+
+apiVersion: svc.dpu.nvidia.com/v1alpha1
+kind: DPUDeployment
+metadata:
+  # Deployment object that binds the HBN service into the selected DPU cluster and DPU set.
+  name: dpu-deployment-hbn
+  namespace: dpf-operator-system
+spec:
+  # Target the DPU cluster that runs the HBN networking service.
+  dpuCluster:
+    name: bf3-dpu-cluster
+  # Associate the HBN networking service with the provisioned BF-3 DPU set.
+  dpuSets:
+    - name: bf3-dpu-set
+  services:
+    # Run the HBN template with the matching HBN runtime configuration.
+    - template:
+        name: hbn
+      configuration:
+        name: hbn

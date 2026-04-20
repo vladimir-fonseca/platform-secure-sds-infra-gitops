@@ -1,0 +1,31 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Operator-managed Ceph block pool.
+#
+# Keep the primary replicated block pool explicit in Git so downstream NVMe/TCP and secondary RBD
+# paths share one reviewed pool definition.
+
+
+apiVersion: ceph.rook.io/v1
+kind: CephBlockPool
+metadata:
+  # Stable block-pool identity used by the NVMe/TCP gateway and the secondary RBD StorageClass.
+  name: ceph-blockpool
+  namespace: rook-ceph
+  labels:
+    owner: storage-deployments-operator-backends-ceph
+spec:
+  failureDomain: host
+  replicated:
+    size: 3

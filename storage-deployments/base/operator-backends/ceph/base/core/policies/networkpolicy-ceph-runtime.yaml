@@ -1,0 +1,40 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Runtime ingress policy for the Ceph management path.
+#
+# Keep backend-specific ingress posture explicit in Git so the Ceph runtime boundary can be tightened
+# without rewriting shared service modules.
+
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  # Restrict ingress to the Ceph manager path from approved namespaces.
+  name: ceph-runtime-ingress
+  namespace: rook-ceph
+spec:
+  podSelector:
+    matchLabels:
+      app: rook-ceph-mgr
+      rook_cluster: ceph
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: fleet
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability

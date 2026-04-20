@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored DPF bootstream object used to provision the BlueField-3 fleet.
+# Keep the shared base neutral by pointing at a reviewed BF-3 bundle. Site
+# overlays patch the exact bundle URL only when the site has validated a newer
+# DOCA-all release.
+
+
+apiVersion: provisioning.dpu.nvidia.com/v1alpha1
+kind: BFB
+metadata:
+  # Stable object identity referenced by the DPUSet.
+  name: bf3-doca-all-bundle
+  namespace: dpf-operator-system
+spec:
+  # Reviewed BF-3 DOCA-all bundle for this architecture proposal.
+  url: https://content.mellanox.com/BlueField/BFBs/Ubuntu24.04/bf-bundle-3.2.1-34_25.11_ubuntu-24.04_64k_prod.bfb

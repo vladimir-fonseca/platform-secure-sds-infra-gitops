@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Site-specific patch for the BF-3 DPUSet provisioning scope.
+# This is where host-pool selection becomes site-owned without polluting the
+# shared BF-3 DPF base.
+
+
+apiVersion: provisioning.dpu.nvidia.com/v1alpha1
+kind: DPUSet
+metadata:
+  name: bf3-dpu-set
+  namespace: dpf-operator-system
+spec:
+  nodeSelector:
+    matchLabels:
+      dpf.nvidia.com/enabled: "true"
+      dpf.nvidia.com/generation: "bf3"
+      dpf.nvidia.com/site-profile: "site-default"

@@ -1,0 +1,32 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# PodDisruptionBudget for the Ceph operator runtime.
+#
+# Keep Ceph operator disruption posture explicit in Git so routine maintenance does not evict the
+# Rook operator deployment without a reviewed guardrail.
+
+
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  # Disruption budget for the Rook operator deployment.
+  name: ceph-operator-pdb
+  namespace: rook-ceph
+  labels:
+    owner: storage-deployments-operator-backends-ceph
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: rook-ceph-operator

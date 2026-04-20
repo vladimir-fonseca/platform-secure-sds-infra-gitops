@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Architected DPU flavor baseline for reviewed BlueField-3 provisioning.
+# Keep the flavor in the provisioning API group so it aligns with the DPUSet reference model
+# and with the Argo CD AppProject cluster whitelist.
+
+
+apiVersion: provisioning.dpu.nvidia.com/v1alpha1
+kind: DPUFlavor
+metadata:
+  name: secure-sds-bluefield-baseline
+spec:
+  nvconfig:
+    - device: '*'
+      parameters:
+        - SRIOV_EN=1
+        - NUM_OF_VFS=32
+  configFiles:
+    - operation: override
+      path: /etc/mellanox/mlnx-bf.conf
+      permissions: "0644"
+      raw: |
+        IPSEC_FULL_OFFLOAD="yes"
+        ALLOW_SHARED_RQ="no"

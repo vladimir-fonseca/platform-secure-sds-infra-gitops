@@ -1,0 +1,45 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Operator-managed Ceph object store.
+#
+# Ceph is used primarily for S3-compatible object storage in this package. Keep the object-store
+# declaration explicit in Git so the gateway posture remains visible rather than implied behind the
+# operator installation alone.
+
+
+apiVersion: ceph.rook.io/v1
+kind: CephObjectStore
+metadata:
+  # Stable object-store identity consumed by the object-store user and the gateway service path.
+  name: ceph-objectstore
+  namespace: rook-ceph
+  labels:
+    owner: storage-deployments-operator-backends-ceph
+spec:
+  metadataPool:
+    replicated:
+      size: 3
+  dataPool:
+    replicated:
+      size: 3
+  preservePoolsOnDelete: true
+  gateway:
+    port: 80
+    securePort: 443
+    instances: 2
+    priorityClassName: system-cluster-critical
+    service:
+      annotations: {}
+      labels:
+        owner: storage-deployments-operator-backends-ceph

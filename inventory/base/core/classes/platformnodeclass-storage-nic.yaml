@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kubernetes object for this layer.
+#
+# Keep intent and ownership explicit in Git so this repository reads as architecture implementation
+# rather than a collection of opaque rendered artifacts.
+
+
+apiVersion: platform.secure-sds.io/v1alpha1
+kind: PlatformNodeClass
+metadata:
+  # Shared node-class example for storage nodes that use high-performance NIC adapters without DPUs.
+  name: storage-node-nic
+spec:
+  # Storage nodes own backend data-path work and host the storage runtime.
+  role: storage
+  # The NIC-attached branch uses the host SR-IOV and RDMA path directly.
+  dpuRequired: false

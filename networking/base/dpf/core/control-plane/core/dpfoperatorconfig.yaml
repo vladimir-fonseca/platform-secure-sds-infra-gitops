@@ -1,0 +1,33 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored singleton configuration for the DPF control plane.
+# This keeps the package explicit about how the DPF system components are
+# enabled on the host cluster rather than relying on implicit defaults.
+
+
+apiVersion: provisioning.dpu.nvidia.com/v1alpha1
+kind: DPFOperatorConfig
+metadata:
+  # Singleton object consumed by the DPF operator.
+  name: dpf-operator-config
+  namespace: dpf-operator-system
+spec:
+  # Use the Kamaji-backed cluster manager path in the shared architecture base.
+  staticClusterManager:
+    disable: true
+  kamajiClusterManager:
+    disable: false
+  provisioningController:
+    # Shared PVC used by the provisioning controller to cache the reviewed BF-3 bundle.
+    bfbPVCName: bfb-pool

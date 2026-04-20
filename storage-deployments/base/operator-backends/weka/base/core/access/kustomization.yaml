@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Backend-owned access resources for the WEKA operator model.
+#
+# Keep namespace-local pull-secret projection and backend runtime credentials explicit in Git so the
+# credential boundary is separate from both the shared ESO install and the runtime CR layer.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # Operator namespace image-pull secret required by the Helm-installed operator.
+  - externalsecret-quay-io-robot-secret-operator.yaml
+  # Runtime namespace image-pull secret required by runtime CRs and client-side components.
+  - externalsecret-quay-io-robot-secret-runtime.yaml
+  # Backend runtime credentials consumed by the WekaCluster custom resource.
+  - externalsecret-weka-cluster-secret.yaml

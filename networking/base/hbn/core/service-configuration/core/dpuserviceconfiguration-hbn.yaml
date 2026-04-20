@@ -1,0 +1,31 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kubernetes object for the BF-3 HBN service-configuration layer.
+# Keep the base structurally complete while leaving site-qualified OVN endpoint data to overlays.
+
+
+apiVersion: svc.dpu.nvidia.com/v1alpha1
+kind: DPUServiceConfiguration
+metadata:
+  name: hbn
+  namespace: networking-hbn
+spec:
+  serviceTemplate: hbn
+  interfaces:
+    - name: dpu-mgmt
+      network: dpu-mgmt
+  config:
+    ovn:
+      northboundDatabase: ""
+      southboundDatabase: ""

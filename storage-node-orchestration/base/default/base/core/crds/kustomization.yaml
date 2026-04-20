@@ -1,0 +1,9 @@
+# Kustomization for the `crds` authored object layer.
+#
+# Keep this layer focused on one responsibility so the repository remains readable as architecture
+# implementation rather than generated output.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - storagenodepools.yaml
+  - storagebackendbindings.yaml

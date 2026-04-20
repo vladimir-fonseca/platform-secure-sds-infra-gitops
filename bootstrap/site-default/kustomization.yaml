@@ -1,0 +1,26 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Bootstrap entrypoint for the site-default deployment posture.
+#
+# Keep bootstrap intentionally small. This layer should define only the package-scoped Argo CD
+# project and the single root Application that fans out the child Applications.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # Package-scoped Argo CD project.
+  - ../common/secure-sds-project.yaml
+  # Root application that fans out child applications.
+  - root-application.yaml

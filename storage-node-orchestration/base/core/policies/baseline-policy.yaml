@@ -1,0 +1,27 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Policy set for `storage-node-orchestration`.
+
+
+apiVersion: platform.secure-sds.io/v1alpha1
+kind: PlatformPolicySet
+metadata:
+  name: baseline-policy
+  namespace: storage-orchestration
+  labels:
+    app.kubernetes.io/part-of: platform-secure-sds-infra-gitops
+    platform.module: storage-node-orchestration
+spec:
+  owner: 'Storage-specific node-pool assignment and backend binding after host onboarding.'
+  enforce: [naming, ownership-labels, base-overlay-separation]

@@ -1,0 +1,60 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# ApplicationSet for generating one site root Application per site overlay.
+# Bootstrap points here so site root Applications are generated rather than hand-maintained.
+
+
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: secure-sds-site-roots
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+  generators:
+    - list:
+        elements:
+          - site: site-default
+            path: apps/overlays/site-default
+    - git:
+        repoURL: https://github.com/vladimir-j-fonseca/platform-secure-sds-infra-gitops.git
+        revision: HEAD
+        directories:
+          - path: apps/overlays/site-*
+          - path: apps/overlays/site-default
+            exclude: true
+  template:
+    metadata:
+      name: 'secure-sds-root-{{.site | default path.basename}}'
+      labels:
+        site: '{{.site | default path.basename}}'
+        app.kubernetes.io/part-of: platform-secure-sds-infra-gitops
+        app.kubernetes.io/component: site-root
+    spec:
+      project: secure-sds
+      source:
+        repoURL: https://github.com/vladimir-j-fonseca/platform-secure-sds-infra-gitops.git
+        targetRevision: main
+        path: '{{.path | default path.path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: argocd
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

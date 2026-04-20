@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Cluster-internal Ceph dashboard service.
+#
+# Keep the dashboard exposure explicit in Git so operators can review the management endpoint that
+# accompanies the Ceph control plane.
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  # Cluster-internal service for the Ceph dashboard path.
+  name: ceph-dashboard
+  namespace: rook-ceph
+  labels:
+    owner: storage-deployments-operator-backends-ceph
+spec:
+  selector:
+    app: rook-ceph-mgr
+    rook_cluster: ceph
+  ports:
+    - name: https
+      port: 8443
+      targetPort: 8443

@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Runtime-owned resources for the WEKA backend.
+#
+# Keep the WEKA runtime declarations explicit in Git. This layer carries the operator-managed custom
+# resources that define the backend cluster, the Kubernetes client posture, and the operator policy
+# flows used to prepare the environment.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # Operator policy object used for reviewed driver-distribution behavior.
+  - wekapolicy-driver-distribution.yaml
+  # Backend cluster declaration reconciled by the WEKA operator.
+  - wekacluster-backend.yaml
+  # Kubernetes client declaration reconciled by the WEKA operator.
+  - wekaclient-kubernetes.yaml

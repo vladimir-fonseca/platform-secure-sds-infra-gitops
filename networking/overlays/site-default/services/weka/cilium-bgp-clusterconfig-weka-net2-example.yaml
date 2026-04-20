@@ -1,0 +1,42 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Example BGP cluster configuration for advertising WEKA Net2 service VIPs.
+#
+# This example is intentionally not composed by default. Replace the ASN and peer addresses with
+# the reviewed tenant-routing domain values before enabling it.
+
+
+apiVersion: cilium.io/v2
+kind: CiliumBGPClusterConfig
+metadata:
+  name: weka-net2-bgp-example
+spec:
+  nodeSelector:
+    matchLabels:
+      storage.platform.secure-sds.io/backend: weka
+  bgpInstances:
+    - name: weka-net2
+      localASN: 65020
+      localPort: 179
+      peers:
+        - name: tor-a
+          peerASN: 65100
+          peerAddress: 10.210.0.10
+          peerConfigRef:
+            name: weka-net2-peer-example
+        - name: tor-b
+          peerASN: 65100
+          peerAddress: 10.210.0.11
+          peerConfigRef:
+            name: weka-net2-peer-example

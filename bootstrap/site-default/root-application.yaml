@@ -1,0 +1,39 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Bootstrap Application for the secure SDS management-plane control boundary.
+# This bootstrap object intentionally stops at the ApplicationSet layer.
+
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: secure-sds-bootstrap
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-100"
+spec:
+  project: secure-sds
+  source:
+    repoURL: https://github.com/vladimir-j-fonseca/platform-secure-sds-infra-gitops.git
+    targetRevision: main
+    path: appsets
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

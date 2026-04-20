@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Site-qualified SR-IOV node policy for the WEKA Net1 storage-data plane.
+#
+# This file owns one VF on one reviewed 200GbE port so WEKA can bind each Net1 interface through
+# DPDK directly to the pod and keep the host kernel out of the bulk-data path.
+
+
+apiVersion: sriovnetwork.openshift.io/v1
+kind: SriovNetworkNodePolicy
+metadata:
+  name: weka-net1-p0
+  namespace: sriov-system
+spec:
+  resourceName: bf_net1_weka_p0
+  nodeSelector:
+    storage.platform.secure-sds.io/backend: weka
+  nicSelector:
+    pfNames:
+      - ens1f0
+  numVfs: 1
+  priority: 99
+  deviceType: vfio-pci
+  isRdma: true

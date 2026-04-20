@@ -1,0 +1,41 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Base composition for this layer. Keep authored resources under `core/` and chart values under `values/`.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # Compose authored resources that belong to this layer.
+  - core
+helmCharts:
+  # Render the upstream chart directly from Git so install intent remains explicit and reviewable.
+  - name: sriov-network-operator
+    # Helm release name used for rendered resource ownership.
+    releaseName: sriov-network-operator
+    # Namespace where this chart lands.
+    namespace: sriov-system
+    # Chart repository for this layer.
+    repo: https://openshift.github.io/sriov-network-operator
+    # Pin the chart version for reproducible reconciliations.
+    version: 1.5.0
+    # Git-tracked values for this installation.
+    valuesFile: values/values-sriov-network-operator.yaml
+  # Install the SR-IOV device plugin through Helm so device advertisement remains declarative.
+  - name: sriov-network-device-plugin
+    releaseName: sriov-network-device-plugin
+    namespace: sriov-system
+    repo: https://k8snetworkplumbingwg.github.io/sriov-network-device-plugin
+    version: 3.8.0
+    valuesFile: values/values-sriov-device-plugin.yaml

@@ -1,0 +1,39 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Base composition for the Rook-Ceph backend.
+#
+# Render the reviewed upstream Rook-Ceph operator chart through Kustomize `helmCharts` so Helm
+# remains the packaging source while this repository keeps the base-versus-overlay GitOps structure
+# explicit. This is the operator installation boundary for Ceph.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Install the Rook operator into its dedicated namespace instead of the shared runtime namespace.
+namespace: rook-ceph
+
+resources:
+  # Compose the authored namespace, operator boundary, access boundary, runtime CRs, services, and
+  # policy objects that belong with the Ceph backend.
+  - core
+
+helmCharts:
+  # Render the reviewed Rook-Ceph operator chart directly from the upstream repository.
+  - name: rook-ceph
+    repo: https://charts.rook.io/release
+    version: v1.15.0
+    releaseName: rook-ceph
+    namespace: rook-ceph
+    valuesFile: values/values-ceph.yaml

@@ -1,0 +1,34 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Site overlay aggregation for the `storage-deployments` parent module.
+#
+# Compose site wrappers for each backend family so site-specific composition stays explicit without
+# collapsing backend ownership into a single flat overlay.
+#
+# This site-default overlay intentionally activates every backend family as a development baseline.
+# Production sites should narrow this list to the backends that are actually approved for that site.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - operator-backends/weka
+  - operator-backends/simplyblock
+  - operator-backends/ceph
+  - vm-backends/netapp-dataontap
+  - vm-backends/vm-sds-generic
+  - vm-backends/linux-vm-generic
+  - vm-backends/ubuntu-vm
+  - vm-backends/redhat-fedora-vm
+  - metal-backends/metal-sds-generic

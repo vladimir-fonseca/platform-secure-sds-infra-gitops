@@ -1,0 +1,30 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Site-default composition for storage-node orchestration.
+# Compose shared APIs first, then add backend-specific orchestration overlays for this site.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - default
+  - metal-sds-generic
+  - simplyblock
+  - netapp-dataontap
+  - vm-sds-generic
+  - linux-vm-generic
+  - ubuntu-vm
+  - redhat-fedora-vm
+  - weka
+  - ceph

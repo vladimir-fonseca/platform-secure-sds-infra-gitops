@@ -1,0 +1,30 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Operator-managed Ceph object-store user.
+#
+# Keep the object user explicit in Git so the package declares the S3 credential boundary that
+# downstream access automation or site-owned secret workflows can extend.
+
+
+apiVersion: ceph.rook.io/v1
+kind: CephObjectStoreUser
+metadata:
+  # Stable object-store user identity associated with the reviewed S3 backend path.
+  name: ceph-objectstore-user
+  namespace: rook-ceph
+  labels:
+    owner: storage-deployments-operator-backends-ceph
+spec:
+  store: ceph-objectstore
+  displayName: ceph-objectstore-user

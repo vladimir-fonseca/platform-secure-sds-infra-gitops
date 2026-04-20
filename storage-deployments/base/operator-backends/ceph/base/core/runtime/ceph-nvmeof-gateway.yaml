@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Operator-managed Ceph NVMe/TCP gateway.
+#
+# NVMe/TCP is a primary service target for this backend. Keep the gateway declaration explicit in
+# Git so the package models the network-facing block service rather than limiting Ceph to CSI-driven
+# PVC consumption only.
+
+
+apiVersion: ceph.rook.io/v1
+kind: CephNVMeOFGateway
+metadata:
+  # Stable NVMe/TCP gateway identity for the Ceph block-service path.
+  name: ceph-nvmeof
+  namespace: rook-ceph
+  labels:
+    owner: storage-deployments-operator-backends-ceph
+spec:
+  # Pin the reviewed gateway image instead of leaving the transport service version implicit.
+  image: quay.io/ceph/nvmeof:1.5
+  pool: ceph-blockpool
+  group: group-a
+  instances: 2
+  hostNetwork: false

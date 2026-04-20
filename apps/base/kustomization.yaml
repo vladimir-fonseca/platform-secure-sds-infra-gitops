@@ -1,0 +1,46 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Child Argo CD Applications for this package.
+#
+# Keep child Applications explicit and flat so activation order remains easy to review at the top
+# level of the repo.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - core/inventory.yaml
+  - core/networking-dpf.yaml
+  - core/networking-dpu-services.yaml
+  - core/networking-hbn.yaml
+  - core/networking-ipvlan.yaml
+  - core/networking-kube-ovn.yaml
+  - core/networking-macvlan.yaml
+  - core/networking-multus.yaml
+  - core/networking-services.yaml
+  - core/networking-sriov.yaml
+  - core/networking-whereabouts.yaml
+  - core/platform-kubevirt.yaml
+  - core/platform-kyverno.yaml
+  - core/platform-metal3.yaml
+  - core/platform-observability-grafana.yaml
+  - core/platform-observability-otel.yaml
+  - core/platform-observability-prometheus.yaml
+  - core/platform-shared-services-cert-manager.yaml
+  - core/platform-shared-services-cilium.yaml
+  - core/platform-shared-services-eso.yaml
+  - core/platform-vault-kms.yaml
+  - core/storage-catalog.yaml
+  - core/storage-deployments.yaml
+  - core/storage-node-orchestration.yaml

@@ -1,0 +1,27 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Storage node orchestration object for this backend.
+#
+# Keep backend-to-node assignment explicit in Git so storage role selection remains readable and can
+# be reviewed separately from the generic bare-metal onboarding flow.
+
+
+apiVersion: platform.secure-sds.io/v1alpha1
+kind: StorageBackendBinding
+metadata:
+  # Bind the simplyblock backend deployment layer to its approved node pool.
+  name: simplyblock
+spec:
+  backendClass: simplyblock
+  nodePoolRef: simplyblock

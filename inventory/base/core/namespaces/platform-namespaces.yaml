@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored object for `platform-namespaces`.
+# Keep the file explicit so ownership and operational boundary remain visible in review.
+
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-namespaces
+  namespace: platform-inventory
+  labels:
+    app.kubernetes.io/part-of: platform-secure-sds-infra-gitops
+    platform.module: inventory
+data:
+  owner: 'Platform inventory, node class, and reusable profile declarations.'
+  intent: "Proposal-level authored object for platform-namespaces."

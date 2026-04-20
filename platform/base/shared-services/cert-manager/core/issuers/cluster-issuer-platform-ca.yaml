@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kubernetes object for this layer.
+#
+# Keep intent and ownership explicit in Git so this repository reads as architecture implementation
+# rather than a collection of opaque rendered artifacts.
+
+
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  # CA issuer used by shared platform services after bootstrap.
+  name: platform-ca
+spec:
+  ca:
+    # Secret that stores the long-lived platform CA bundle.
+    secretName: platform-ca-key-pair

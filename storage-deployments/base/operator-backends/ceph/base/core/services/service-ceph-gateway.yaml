@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Backend-owned service for the Ceph S3 gateway path.
+#
+# Keep the tenant-facing object-gateway service explicit in Git so the Ceph object-storage boundary
+# remains reviewable independently from the shared Net2 service layer.
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  # Cluster-internal object-gateway entrypoint for the Ceph S3 service path.
+  name: ceph-object-gateway
+  namespace: rook-ceph
+  labels:
+    owner: storage-deployments-operator-backends-ceph
+spec:
+  selector:
+    app: rook-ceph-rgw
+    rook_object_store: ceph-objectstore
+  ports:
+    - name: https
+      port: 443
+      targetPort: 443

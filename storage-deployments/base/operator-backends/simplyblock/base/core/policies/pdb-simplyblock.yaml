@@ -1,0 +1,30 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Pod disruption budget for this backend layer.
+# Keep disruption posture explicit in Git so routine node drains do not silently violate storage
+# availability assumptions.
+
+
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: simplyblock-runtime
+  namespace: fleet
+  labels:
+    owner: storage-deployments-operator-backends-simplyblock
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      owner: storage-deployments-operator-backends-simplyblock

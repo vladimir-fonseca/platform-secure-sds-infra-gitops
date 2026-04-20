@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored object for `role-bindings`.
+# Keep the file explicit so ownership and operational boundary remain visible in review.
+
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: role-bindings
+  namespace: storage-orchestration
+  labels:
+    app.kubernetes.io/part-of: platform-secure-sds-infra-gitops
+    platform.module: storage-node-orchestration
+data:
+  owner: 'Storage-specific node-pool assignment and backend binding after host onboarding.'
+  intent: "Proposal-level authored object for role-bindings."

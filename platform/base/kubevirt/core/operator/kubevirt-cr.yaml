@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Operator-owned object for this layer.
+#
+# Keep operator installation and operator-scoped configuration explicit in Git so the control-plane
+# boundary is reviewable and does not disappear behind undocumented runtime assumptions.
+
+
+apiVersion: kubevirt.io/v1
+kind: KubeVirt
+metadata:
+  # Platform-owned KubeVirt control-plane instance.
+  name: kubevirt
+  namespace: kubevirt
+spec:
+  configuration:
+    developerConfiguration:
+      useEmulation: false

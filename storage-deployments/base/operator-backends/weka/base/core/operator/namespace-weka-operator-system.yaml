@@ -1,0 +1,26 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Operator-scoped namespace declaration for the WEKA controller.
+#
+# Keep this object in the operator boundary because it belongs to the operator lifecycle rather than
+# to the backend runtime objects that the operator reconciles.
+
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: weka-operator-system
+  labels:
+    owner: storage-deployments-operator-backends-weka
+    app.kubernetes.io/name: weka-operator

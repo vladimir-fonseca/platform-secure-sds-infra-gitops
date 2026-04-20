@@ -1,0 +1,24 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Compose the authored objects for the `redhat-fedora-vm` orchestration submodule.
+#
+# Keep node-pool and backend-binding ownership explicit so VM-oriented backend classes are not
+# invisible to the orchestration layer.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - node-pools
+  - backend-bindings

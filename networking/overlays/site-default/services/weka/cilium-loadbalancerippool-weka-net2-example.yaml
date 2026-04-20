@@ -1,0 +1,30 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Example Net2 LB IPAM pool for WEKA gateway services.
+#
+# This example is intentionally not composed by default. Replace the CIDR with the reviewed site
+# Net2 service range before enabling it.
+
+
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: weka-net2-pool-example
+spec:
+  blocks:
+    - cidr: 10.210.40.0/24
+  serviceSelector:
+    matchLabels:
+      networking.platform.secure-sds.io/backend: weka
+      networking.platform.secure-sds.io/plane: net2

@@ -1,0 +1,41 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Site-qualified Net2 service exposure for the WEKA tenant/control plane.
+#
+# This file owns the routable client-facing service posture for WEKA. Net2 stays on the shared
+# tenant TCP plane and must not consume SR-IOV or RDMA resources. BGP advertisement and service IP
+# allocation are expressed through the Cilium example resources that live beside this object.
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: weka-service
+  namespace: fleet
+  labels:
+    app.kubernetes.io/part-of: networking-services
+    owner: networking-services-weka
+    networking.platform.secure-sds.io/backend: weka
+    networking.platform.secure-sds.io/plane: net2
+    networking.platform.secure-sds.io/service-role: tenant-gateway
+spec:
+  type: LoadBalancer
+  loadBalancerClass: io.cilium/bgp-control-plane
+  externalTrafficPolicy: Local
+  selector:
+    app.kubernetes.io/name: weka
+  ports:
+    - name: tcp
+      port: 443
+      targetPort: 8443

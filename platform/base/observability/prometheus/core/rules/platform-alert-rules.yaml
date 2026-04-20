@@ -1,0 +1,73 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kubernetes object for this layer.
+#
+# Keep alert intent explicit in Git so the platform can review rule semantics alongside the
+# observability stack and catch broken expressions before they become silent monitoring gaps.
+
+
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: platform-baseline-alerts
+  namespace: observability
+spec:
+  groups:
+  - name: platform.availability
+    rules:
+    - alert: ArgoCDApplicationOutOfSync
+      expr: argocd_app_info{sync_status!="Synced"} == 1
+      for: 15m
+      labels:
+        severity: warning
+      annotations:
+        summary: Argo CD application is out of sync.
+    - alert: VaultSealed
+      expr: vault_core_unsealed == 0
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: Vault is sealed.
+    - alert: KMIPServiceUnavailable
+      expr: absent(up{namespace="vault", service="vault-kmip"}) or max(up{namespace="vault",
+        service="vault-kmip"}) == 0
+      for: 10m
+      labels:
+        severity: critical
+      annotations:
+        summary: Vault KMIP endpoint is unreachable.
+    - alert: KubeVirtVMNotRunning
+      expr: sum(kubevirt_vm_info) > 0 and sum(kubevirt_vmi_phase_count{phase="running"})
+        == 0
+      for: 15m
+      labels:
+        severity: warning
+      annotations:
+        summary: A KubeVirt VM is not running.
+    - alert: Metal3ProvisioningFailure
+      expr: increase(metal3_baremetalhost_state_transitions_total{current_state="provisioning
+        error"}[15m]) > 0
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: A Metal3 host entered provisioning error.
+    - alert: SriovVFExhaustion
+      expr: sriov_operator_allocatable_vfs == 0
+      for: 10m
+      labels:
+        severity: warning
+      annotations:
+        summary: SR-IOV allocatable VFs are exhausted on at least one node.

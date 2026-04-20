@@ -1,0 +1,56 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Git-tracked Helm values for this layer.
+# Keep shared defaults neutral in base while preserving a production-grade control posture.
+
+
+server:
+  # Run Vault in HA mode backed by integrated Raft so the KMIP endpoint remains available when a
+  # single pod or node fails.
+  ha:
+    enabled: true
+    # Keep three Vault pods in the HA StatefulSet so integrated Raft can maintain quorum.
+    replicas: 3
+    raft:
+      enabled: true
+      setNodeId: true
+      config: |
+        ui = true
+        listener "tcp" {
+          address = "[::]:8200"
+          cluster_address = "[::]:8201"
+          tls_disable = 0
+          tls_cert_file = "/vault/userconfig/vault-server-tls/tls.crt"
+          tls_key_file = "/vault/userconfig/vault-server-tls/tls.key"
+          tls_client_ca_file = "/vault/userconfig/vault-server-tls/ca.crt"
+        }
+        listener "tcp" {
+          address = "[::]:5696"
+          tls_disable = 0
+          tls_cert_file = "/vault/userconfig/vault-server-tls/tls.crt"
+          tls_key_file = "/vault/userconfig/vault-server-tls/tls.key"
+          tls_client_ca_file = "/vault/userconfig/vault-server-tls/ca.crt"
+        }
+        storage "raft" {
+          path = "/vault/data"
+        }
+        service_registration "kubernetes" {}
+  standalone:
+    enabled: false
+  dataStorage:
+    enabled: true
+    size: 10Gi
+  extraVolumes:
+    - type: secret
+      name: vault-server-tls

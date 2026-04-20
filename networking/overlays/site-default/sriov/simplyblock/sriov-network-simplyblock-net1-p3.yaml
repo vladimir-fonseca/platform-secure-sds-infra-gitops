@@ -1,0 +1,25 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Parent-owned site overlay attachment definition for the Simplyblock Net1 VF on PF ens2f1.
+
+
+apiVersion: sriovnetwork.openshift.io/v1
+kind: SriovNetwork
+metadata:
+  name: net1-simplyblock-p3
+  namespace: sriov-system
+spec:
+  networkNamespace: fleet
+  resourceName: bf_net1_simplyblock_p3
+  ipam: '{"type":"static"}'

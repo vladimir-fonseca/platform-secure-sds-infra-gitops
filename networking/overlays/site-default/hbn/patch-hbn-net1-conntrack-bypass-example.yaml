@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Example site-only patch for Net1 conntrack bypass on BlueField HBN.
+#
+# This example records the VLAN-scoped bypass intent for RoCEv2 traffic on Net1. It is not
+# composed by default because the exact VLAN IDs and bridge mappings are site-owned.
+
+
+apiVersion: svc.dpu.nvidia.com/v1alpha1
+kind: DPUServiceConfiguration
+metadata:
+  name: hbn
+  namespace: networking-hbn
+spec:
+  config:
+    net1:
+      ovs:
+        conntrackBypass:
+          enabled: true
+          vlans:
+            - 3101
+            - 3102
+            - 3103
+            - 3104

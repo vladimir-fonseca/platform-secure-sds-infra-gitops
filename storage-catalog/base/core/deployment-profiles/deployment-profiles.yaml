@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored object for `deployment-profiles`.
+# Keep the file explicit so ownership and operational boundary remain visible in review.
+
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: deployment-profiles
+  namespace: storage-catalog
+  labels:
+    app.kubernetes.io/part-of: platform-secure-sds-infra-gitops
+    platform.module: storage-catalog
+data:
+  owner: 'Reusable backend classes, deployment profiles, and security policy references.'
+  intent: "Proposal-level authored object for deployment-profiles."

@@ -1,0 +1,33 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Site overlay for the `services` networking child module.
+#
+# This parent-owned site layer composes the shared services base together with
+# the reviewed backend-specific Net2 service overlays for the site-default
+# environment.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../base/services
+  - ceph
+  - linux-vm-generic
+  - metal-sds-generic
+  - netapp-dataontap
+  - redhat-fedora-vm
+  - simplyblock
+  - ubuntu-vm
+  - vm-sds-generic
+  - weka

@@ -1,0 +1,39 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Service object for the shared OpenTelemetry collector.
+#
+# Expose the collector scrape and OTLP ports explicitly so downstream platform services have a
+# stable observability sink and Prometheus can discover the shared collector endpoint.
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: platform-collector
+  namespace: observability
+  labels:
+    owner: platform-observability-otel
+spec:
+  selector:
+    app.kubernetes.io/name: platform
+  ports:
+  - name: otlp-grpc
+    port: 4317
+    targetPort: 4317
+  - name: otlp-http
+    port: 4318
+    targetPort: 4318
+  - name: prometheus
+    port: 8889
+    targetPort: 8889

@@ -1,0 +1,27 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Namespace declaration for the WEKA operator boundary.
+#
+# Keep the operator namespace explicit in Git so the Helm-based operator installation has a reviewed
+# landing zone that stays separate from the shared runtime namespace used elsewhere in the package.
+
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  # Dedicated namespace for the WEKA operator installation.
+  name: weka-operator
+  labels:
+    app.kubernetes.io/part-of: platform-secure-sds-infra-gitops
+    owner: storage-deployments-operator-backends-weka

@@ -1,0 +1,63 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Operator-managed Ceph cluster declaration.
+#
+# The Rook operator reconciles this `CephCluster` object into the running Ceph control plane. Keep
+# the reviewed cluster shape explicit in Git so monitor count, manager count, placement, and device
+# selection remain visible during review.
+
+
+apiVersion: ceph.rook.io/v1
+kind: CephCluster
+metadata:
+  # Stable Ceph cluster identity used by the rest of the runtime resources in this module.
+  name: ceph
+  namespace: rook-ceph
+  labels:
+    owner: storage-deployments-operator-backends-ceph
+spec:
+  cephVersion:
+    # Pin the reviewed Ceph release instead of using a floating major tag.
+    image: quay.io/ceph/ceph:v19.2.0
+  # Keep Ceph state on the host so OSD and monitor identity survives normal pod lifecycle events.
+  dataDirHostPath: /var/lib/rook
+  mon:
+    # Three monitors preserve quorum during one-node maintenance or failure.
+    count: 3
+    allowMultiplePerNode: false
+  mgr:
+    # Two managers keep cluster management available during a single manager restart.
+    count: 2
+    allowMultiplePerNode: false
+  dashboard:
+    enabled: true
+    ssl: true
+  placement:
+    all:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: storage.platform.secure-sds.io/backend
+                  operator: In
+                  values:
+                    - ceph
+  storage:
+    # Do not let Rook scan every cluster node by default. This base intentionally disables OSD
+    # placement until a site overlay supplies an explicit reviewed `nodes:` list for bare-metal
+    # devices or replaces this block with a reviewed `storageClassDeviceSets` design.
+    useAllNodes: false
+    useAllDevices: false
+    deviceFilter: "^nvme[0-9]+n[0-9]+$"
+    nodes: []

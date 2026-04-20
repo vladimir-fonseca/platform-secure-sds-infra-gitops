@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Site patch for NetApp ONTAP NVMe passthrough.
+# This patch models the minimum single-NVMe shape only. Sites that need production-grade ONTAP
+# aggregates must extend this overlay with additional passthrough devices rather than editing the base.
+# Deployment-qualified object for this overlay.
+#
+# This file exists in an overlay because the runtime decision is backend-specific or site-specific
+# and should not pollute the shared base.
+
+
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: netapp-dataontap
+  namespace: fleet
+spec:
+  template:
+    spec:
+      domain:
+        devices:
+          hostDevices:
+            - name: nvme0
+              deviceName: devices.kubevirt.io/nvme0

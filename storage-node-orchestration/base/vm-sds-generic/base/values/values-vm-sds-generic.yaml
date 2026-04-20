@@ -1,0 +1,20 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Shared values for the `vm-sds-generic` orchestration submodule.
+#
+# Keep this values file present even when the base currently relies on authored objects only so the
+# module retains the same authored structure as the rest of the repository.
+
+
+backendClassName: vm-sds-generic

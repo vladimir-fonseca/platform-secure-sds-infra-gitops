@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Reviewed Multus network attachment used by the HBN service for BF-3 control traffic.
+# Keep the shared base explicit about the management-side attachment consumed by
+# HBN. Site overlays patch only the values that are truly site-specific.
+
+
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: dpu-mgmt
+  namespace: dpf-operator-system
+spec:
+  config: |
+    {
+      "cniVersion": "0.4.0",
+      "type": "macvlan",
+      "master": "ens6f0np0",
+      "mode": "bridge",
+      "ipam": {
+        "type": "whereabouts",
+        "range": "10.62.0.0/24"
+      }
+    }

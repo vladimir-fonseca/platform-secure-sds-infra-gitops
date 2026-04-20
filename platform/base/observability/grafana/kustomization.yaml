@@ -1,0 +1,34 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Base composition for this layer. Keep authored resources under `base/core/` and chart values under `base/values/`.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # Compose authored resources that belong to this layer.
+  - core
+helmCharts:
+  # Render the upstream chart directly from Git so install intent remains explicit and reviewable.
+  - name: grafana
+    # Helm release name used for rendered resource ownership.
+    releaseName: grafana
+    # Namespace where this chart lands.
+    namespace: observability
+    # Chart repository for this layer.
+    repo: https://grafana.github.io/helm-charts
+    # Pin the chart version for reproducible reconciliations.
+    version: 8.10.2
+    # Git-tracked values for this installation.
+    valuesFile: values/values-grafana.yaml

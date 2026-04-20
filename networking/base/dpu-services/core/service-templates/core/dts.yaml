@@ -1,0 +1,41 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Reusable DPU service template for the reviewed BF-3 DTS storage service.
+
+
+apiVersion: svc.dpu.nvidia.com/v1alpha1
+kind: DPUServiceTemplate
+metadata:
+  # Template identity referenced by the reviewed DPUServiceConfiguration and DPUDeployment objects.
+  name: dts
+  namespace: dpf-operator-system
+spec:
+  # Logical service name that binds the template, configuration, and deployment.
+  deploymentServiceName: "dts"
+  helmChart:
+    source:
+      # Chart repository that hosts the NVIDIA DOCA service charts.
+      repoURL: https://helm.ngc.nvidia.com/nvidia/doca
+      # Reviewed chart used for the BF-3 DTS service in this package.
+      chart: doca-dts
+      # Pin the chart version so the service posture is reproducible.
+      version: v25.10.1
+    values:
+      serviceDaemonSet:
+        nodeSelector:
+          kubernetes.io/arch: arm64
+        tolerations:
+          - operator: Exists
+      dts:
+        enabled: true

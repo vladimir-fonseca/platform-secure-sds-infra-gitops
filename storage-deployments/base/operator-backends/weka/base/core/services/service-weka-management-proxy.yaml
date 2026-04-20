@@ -1,0 +1,37 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Service object for the WEKA management proxy path.
+#
+# Keep the management proxy boundary explicit in Git so backend reachability is reviewable without
+# depending on inferred service creation inside the operator-managed runtime.
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  # Stable service name for the WEKA management proxy path.
+  name: weka-management-proxy
+  namespace: fleet
+  labels:
+    owner: storage-deployments-operator-backends-weka
+    app.kubernetes.io/name: weka-management-proxy
+spec:
+  selector:
+    # Select the management-proxy workload that serves the WEKA control path.
+    app.kubernetes.io/name: weka-management-proxy
+  ports:
+    - name: https
+      # Expose the reviewed HTTPS management port.
+      port: 443
+      targetPort: 443

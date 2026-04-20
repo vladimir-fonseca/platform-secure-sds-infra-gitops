@@ -1,0 +1,58 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Argo CD Application object defined in Git for this package.
+
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  # Stable Application name aligned to the child module it reconciles.
+  name: observability-grafana
+  namespace: argocd
+  annotations:
+    # Roll out this Application in a controlled order.
+    argocd.argoproj.io/sync-wave: "-25"
+spec:
+  # Use the package-specific Argo CD project instead of the default project.
+  project: secure-sds
+  source:
+    # Git repo that holds the desired state for this Application.
+    repoURL: https://github.com/vladimir-j-fonseca/platform-secure-sds-infra-gitops.git
+    # Git revision to follow for reconciliation.
+    targetRevision: main
+    # Path inside the repo that Argo CD will render and apply.
+    path: platform/overlays/site-default/observability
+  destination:
+    # Target Kubernetes API server for this Application.
+    server: https://kubernetes.default.svc
+    # Namespace where the Application object or managed resources live.
+    namespace: observability
+  syncPolicy:
+    automated:
+      # Delete managed resources that were removed from Git.
+      prune: true
+      # Automatically correct drift between Git and the live cluster.
+      selfHeal: true
+    retry:
+      # Retry transient sync failures so one webhook timeout does not stall every later wave.
+      limit: 5
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 5m
+    syncOptions:
+      # Create target namespaces automatically if missing.
+      - CreateNamespace=true
+      # Prefer server-side apply for larger or more complex objects.
+      - ServerSideApply=true

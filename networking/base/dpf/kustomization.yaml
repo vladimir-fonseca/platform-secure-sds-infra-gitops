@@ -1,0 +1,34 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Base composition for the BF-3 DPF control-plane layer.
+# Keep authored control-plane objects under `core/` and Helm chart values
+# under `values/` so the operator installation remains explicit.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - core
+helmCharts:
+  - name: dpf-operator
+    # Helm release name used for rendered resource ownership.
+    releaseName: dpf-operator
+    # Namespace where the operator and DPF control-plane CRs live.
+    namespace: dpf-operator-system
+    # Chart repository used by the reviewed BF-3 DPF operator installation.
+    repo: https://helm.ngc.nvidia.com/nvidia/doca
+    # Pin the chart version so reconciliations remain reproducible.
+    version: v25.10.1
+    # Git-tracked chart values for this installation.
+    valuesFile: values/values-dpf-operator.yaml

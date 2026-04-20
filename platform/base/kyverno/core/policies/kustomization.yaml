@@ -1,0 +1,24 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# Authored Kyverno policies for the management-cluster policy layer.
+# Keep the policy set explicit so reviewers can audit the HITRUST- and SOC 2-aligned governance posture in one location.
+
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 00-namespace-pod-security.yaml
+  - 01-require-owner-label.yaml
+  - 09-require-networkpolicy-in-namespaces.yaml
+  - 10-storage-backend-binding-requires-class.yaml

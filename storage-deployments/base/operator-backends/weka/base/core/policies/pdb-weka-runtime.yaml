@@ -1,0 +1,33 @@
+# -----------------------------------------------------------------------------
+# Copyright (c) 2026 Vladimir Fonseca
+#
+# This file is part of the platform-secure-sds-infra-gitops project.
+#
+# Defines platform architecture, integration patterns, and deployment models.
+#
+# Third-party components referenced here remain the property of their
+# respective owners.
+#
+# Licensed under the Apache License, Version 2.0.
+# -----------------------------------------------------------------------------
+
+# PodDisruptionBudget for the WEKA backend runtime.
+#
+# Keep the runtime disruption posture explicit in Git so node drains and maintenance events do not
+# silently violate the minimum-availability assumption for WEKA-managed backend components.
+
+
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  # Stable disruption-budget name for the WEKA backend runtime.
+  name: weka-runtime
+  namespace: fleet
+  labels:
+    owner: storage-deployments-operator-backends-weka
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      # Select the backend-owned runtime workloads that carry the WEKA owner label.
+      owner: storage-deployments-operator-backends-weka
